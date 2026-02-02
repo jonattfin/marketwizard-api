@@ -1,8 +1,6 @@
-﻿using MarketWizard.Application.Contracts.Infra;
-using MarketWizard.Application.Features.Portfolios.GetPortfolioById;
+﻿using MarketWizard.Application.Features.Portfolios.GetPortfolioById;
 using MarketWizard.Application.Features.Portfolios.GetPortfolios;
 using MarketWizard.Application.Features.Stocks.GetStockBySymbol;
-using MarketWizard.Application.Features.Stocks.GetSwotAnalysis;
 using MarketWizard.Application.Features.Watchlist.GetWatchlist;
 using MarketWizard.Application.Features.Watchlist.GetWatchlists;
 using MediatR;
@@ -54,12 +52,5 @@ public class Query
         CancellationToken cancellationToken)
     {
         return await mediator.Send(new GetStockBySymbolQuery() { Symbol = stockSymbol }, cancellationToken);
-    }
-
-    [UseProjection]
-    public async Task<SwotAnalysis> GetSwotAnalysis([FromServices] IMediator mediator, string companyName,
-        CancellationToken cancellationToken)
-    {
-        return await mediator.Send(new GetSwotAnalysisQuery() { CompanyName = companyName }, cancellationToken);
     }
 }
