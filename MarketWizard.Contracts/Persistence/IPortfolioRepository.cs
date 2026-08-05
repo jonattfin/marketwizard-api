@@ -1,11 +1,11 @@
-﻿using TDomainPortfolio = MarketWizard.Contracts.Domain.Portfolio;
-using TPersistencePortfolio = MarketWizard.Contracts.Persistence.Entities.Portfolio;
+﻿using DomainPortfolio = MarketWizard.Contracts.Domain.Portfolio;
+using PersistencePortfolio = MarketWizard.Contracts.Persistence.Entities.Portfolio;
 
 namespace MarketWizard.Contracts.Persistence;
 
-public interface IPortfolioRepository : IGenericRepository<TDomainPortfolio, TPersistencePortfolio>
+public interface IPortfolioRepository : IGenericRepository<DomainPortfolio, PersistencePortfolio>
 {
-    public IQueryable<TDomainPortfolio> GetAllWithRelatedEntities(CancellationToken cancellationToken = default);
+    public IQueryable<DomainPortfolio> GetAllWithRelatedEntities(CancellationToken cancellationToken = default);
     
-    public Task<TDomainPortfolio?> GetByIdWithRelatedEntities(object id, CancellationToken cancellationToken = default);
+    public Task<DomainPortfolio?> GetByIdWithRelatedEntities(object id, CancellationToken cancellationToken = default);
 }

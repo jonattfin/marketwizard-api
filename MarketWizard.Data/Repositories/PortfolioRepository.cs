@@ -4,15 +4,15 @@ using MarketWizard.Contracts.Persistence;
 using MassTransit;
 using Microsoft.EntityFrameworkCore;
 
-using TDomainPortfolio = MarketWizard.Contracts.Domain.Portfolio;
-using TPersistencePortfolio = MarketWizard.Contracts.Persistence.Entities.Portfolio;
+using DomainPortfolio = MarketWizard.Contracts.Domain.Portfolio;
+using PersistencePortfolio = MarketWizard.Contracts.Persistence.Entities.Portfolio;
 
 namespace MarketWizard.Data.Repositories;
 
 public class PortfolioRepository(MarketWizardContext context, IPublishEndpoint publishEndpoint)
-    : GenericRepository<TDomainPortfolio, TPersistencePortfolio>(context), IPortfolioRepository
+    : GenericRepository<DomainPortfolio, PersistencePortfolio>(context), IPortfolioRepository
 {
-    public override async Task Insert(TDomainPortfolio entity, CancellationToken cancellationToken = default)
+    public override async Task Insert(DomainPortfolio entity, CancellationToken cancellationToken = default)
     {
         await base.Insert(entity, cancellationToken);
 
@@ -38,17 +38,17 @@ public class PortfolioRepository(MarketWizardContext context, IPublishEndpoint p
             }, cancellationToken);
     }
 
-    public IQueryable<TDomainPortfolio> GetAllWithRelatedEntities(CancellationToken cancellationToken = default)
+    public IQueryable<DomainPortfolio> GetAllWithRelatedEntities(CancellationToken cancellationToken = default)
     {
         var result = DbSet
             .Include(p => p.PortfolioAssets)
             .ThenInclude(pa => pa.Asset)
             .ThenInclude(pa => pa.PriceHistories);
 
-        return result.Adapt<IQueryable<TDomainPortfolio>>();
+        return result.Adapt<IQueryable<DomainPortfolio>>();
     }
 
-    public async Task<TDomainPortfolio?> GetByIdWithRelatedEntities(object id, CancellationToken cancellationToken = default)
+    public async Task<DomainPortfolio?> GetByIdWithRelatedEntities(object id, CancellationToken cancellationToken = default)
     {
         var result = await DbSet
             .Include(p => p.PortfolioAssets)
@@ -56,6 +56,6 @@ public class PortfolioRepository(MarketWizardContext context, IPublishEndpoint p
             .ThenInclude(pa => pa.PriceHistories)
             .FirstOrDefaultAsync(p => p.Id == (Guid)id, cancellationToken);
         
-        return result.Adapt<TDomainPortfolio>();
+        return result.Adapt<DomainPortfolio>();
     }
 }
