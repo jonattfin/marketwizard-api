@@ -1,7 +1,7 @@
 ﻿using Mapster;
-using MarketWizard.Application.Contracts.CQRS;
-using MarketWizard.Application.Contracts.Persistence;
 using MarketWizard.Application.Exceptions;
+using MarketWizard.Contracts.CQRS;
+using MarketWizard.Contracts.Persistence;
 using MediatR;
 
 namespace MarketWizard.Application.Features.Portfolios.UpdatePortfolio;

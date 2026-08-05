@@ -1,6 +1,6 @@
 ﻿using HotChocolate.Subscriptions;
-using MarketWizard.Application.Contracts.Infra;
-using MarketWizard.Application.Contracts.Persistence;
+using MarketWizard.Contracts.Infra;
+using MarketWizard.Contracts.Persistence;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 

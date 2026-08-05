@@ -1,5 +1,5 @@
 ﻿using HotChocolate.Subscriptions;
-using MarketWizard.Application.Contracts.Events;
+using MarketWizard.Contracts.Events;
 using MassTransit;
 using Microsoft.Extensions.Logging;
 

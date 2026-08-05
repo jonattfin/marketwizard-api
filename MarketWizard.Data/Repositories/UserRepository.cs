@@ -1,9 +1,10 @@
-﻿using MarketWizard.Application.Contracts.Persistence;
-using MarketWizard.Domain.Entities;
+﻿using MarketWizard.Contracts.Persistence;
+using TDomainUser = MarketWizard.Contracts.Domain.User;
+using TPersistenceUser = MarketWizard.Contracts.Persistence.Entities.User;
 
 namespace MarketWizard.Data.Repositories;
 
-public class UserRepository(MarketWizardContext context) : GenericRepository<User>(context), IUserRepository
+public class UserRepository(MarketWizardContext context) : GenericRepository<TDomainUser, TPersistenceUser>(context), IUserRepository
 {
     
 }

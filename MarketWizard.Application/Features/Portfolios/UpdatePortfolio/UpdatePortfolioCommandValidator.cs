@@ -1,5 +1,5 @@
 ﻿using FluentValidation;
-using MarketWizard.Application.Contracts.Persistence;
+using MarketWizard.Contracts.Persistence;
 
 namespace MarketWizard.Application.Features.Portfolios.UpdatePortfolio;
 

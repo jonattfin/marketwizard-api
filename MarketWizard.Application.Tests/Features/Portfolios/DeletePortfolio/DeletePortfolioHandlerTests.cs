@@ -1,6 +1,6 @@
 ﻿using FluentAssertions;
-using MarketWizard.Application.Contracts.Persistence;
 using MarketWizard.Application.Features.Portfolios.DeletePortfolio;
+using MarketWizard.Contracts.Persistence;
 using Moq;
 
 namespace MarketWizard.Application.Tests.Features.Portfolios.DeletePortfolio;

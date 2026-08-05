@@ -1,8 +1,9 @@
-﻿using MarketWizard.Application.Contracts.Infra;
-using MarketWizard.Domain.Entities;
-using MarketWizard.Domain.Entities.Common;
+﻿using MarketWizard.Contracts.Infra;
 using MassTransit;
 using Microsoft.EntityFrameworkCore;
+
+using MarketWizard.Contracts.Persistence.Entities;
+using MarketWizard.Contracts.Persistence.Entities.Common;
 
 namespace MarketWizard.Data;
 

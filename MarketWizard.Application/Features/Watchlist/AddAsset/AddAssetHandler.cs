@@ -1,5 +1,5 @@
-﻿using MarketWizard.Application.Contracts.CQRS;
-using MarketWizard.Application.Contracts.Persistence;
+﻿using MarketWizard.Contracts.CQRS;
+using MarketWizard.Contracts.Persistence;
 using MediatR;
 
 namespace MarketWizard.Application.Features.Watchlist.AddAsset;

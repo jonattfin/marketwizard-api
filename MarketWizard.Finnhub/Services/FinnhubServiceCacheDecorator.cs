@@ -1,5 +1,4 @@
 ﻿using System.Text.Json;
-using MarketWizard.Application.Contracts.Infra;
 using MarketWizard.Application.Features.Watchlist.GetWatchlist;
 // using Microsoft.Extensions.Caching.Distributed;
 

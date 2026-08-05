@@ -1,7 +1,7 @@
 ﻿using FluentAssertions;
-using MarketWizard.Application.Contracts.Persistence;
 using MarketWizard.Application.Features.Portfolios.AddPortfolio;
-using MarketWizard.Domain.Entities;
+using MarketWizard.Contracts.Domain;
+using MarketWizard.Contracts.Persistence;
 using Moq;
 
 namespace MarketWizard.Application.Tests.Features.Portfolios.AddPortfolio;

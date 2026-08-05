@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
-using MarketWizard.Application.Contracts.CQRS;
 using MarketWizard.Application.Exceptions;
+using MarketWizard.Contracts.CQRS;
 using MediatR;
 
 namespace MarketWizard.Application.Behaviours;

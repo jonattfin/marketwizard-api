@@ -1,4 +1,4 @@
-﻿using MarketWizard.Application.Features.Watchlist.GetWatchlist;
+﻿using MarketWizard.Contracts.Infra;
 
 namespace MarketWizardApi.Schema;
 

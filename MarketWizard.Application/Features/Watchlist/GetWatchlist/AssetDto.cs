@@ -1,4 +1,5 @@
-﻿using MarketWizard.Domain.Entities;
+﻿using MarketWizard.Contracts.Domain;
+using MarketWizard.Contracts.Infra;
 
 namespace MarketWizard.Application.Features.Watchlist.GetWatchlist;
 

@@ -1,10 +1,11 @@
-﻿using MarketWizard.Application.Contracts.Persistence;
-using MarketWizard.Domain.Entities;
+﻿using MarketWizard.Contracts.Persistence;
+using DomainAsset = MarketWizard.Contracts.Domain.Asset;
+using PersistenceAsset = MarketWizard.Contracts.Persistence.Entities.Asset;
 
 namespace MarketWizard.Data.Repositories;
 
 public class AssetRepository(MarketWizardContext context)
-    : GenericRepository<Asset>(context), IAssetRepository
+    : GenericRepository<DomainAsset, PersistenceAsset>(context), IAssetRepository
 {
 }
 

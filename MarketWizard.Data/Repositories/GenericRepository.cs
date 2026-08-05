@@ -1,28 +1,32 @@
-﻿using MarketWizard.Application.Contracts.Persistence;
-using MarketWizard.Domain.Entities.Common;
+﻿using Mapster;
+using MarketWizard.Contracts.Domain.Common;
+using MarketWizard.Contracts.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 namespace MarketWizard.Data.Repositories;
 
-public class GenericRepository<TEntity>(MarketWizardContext context)
-    : IGenericRepository<TEntity> where TEntity : BaseEntity
+public class GenericRepository<TDomainEntity, TPersistenceEntity>(MarketWizardContext context)
+    : IGenericRepository<TDomainEntity, TPersistenceEntity> where TDomainEntity : BaseEntity, new() where TPersistenceEntity : Contracts.Persistence.Entities.Common.BaseEntity
 {
-    protected readonly DbSet<TEntity> DbSet = context.Set<TEntity>();
+    protected readonly DbSet<TPersistenceEntity> DbSet = context.Set<TPersistenceEntity>();
 
-    public virtual IQueryable<TEntity> Get(CancellationToken cancellationToken = default)
+    public virtual IQueryable<TDomainEntity> Get(CancellationToken cancellationToken = default)
     {
-        return DbSet;
+        return DbSet.Adapt<IQueryable<TDomainEntity>>();
     }
 
-    public virtual async Task<TEntity?> GetById(Guid id, CancellationToken cancellationToken = default)
+    public virtual async Task<TDomainEntity?> GetById(Guid id, CancellationToken cancellationToken = default)
     {
-        return await DbSet.AsNoTracking()
+        var result = await DbSet.AsNoTracking()
             .FirstOrDefaultAsync(entity => entity.Id == id, cancellationToken);
+        
+        return result.Adapt<TDomainEntity>();
     }
 
-    public virtual async Task Insert(TEntity entity, CancellationToken cancellationToken = default)
+    public virtual async Task Insert(TDomainEntity entity, CancellationToken cancellationToken = default)
     {
-        await DbSet.AddAsync(entity, cancellationToken);
+        var mappedEntity = entity.Adapt<TPersistenceEntity>();
+        await DbSet.AddAsync(mappedEntity, cancellationToken);
     }
 
     public virtual async Task Delete(Guid id, CancellationToken cancellationToken = default)
@@ -32,19 +36,23 @@ public class GenericRepository<TEntity>(MarketWizardContext context)
             Delete(entityToDelete);
     }
 
-    public virtual void Delete(TEntity entityToDelete)
+    public virtual void Delete(TDomainEntity entityToDelete)
     {
+        var mappedEntity = entityToDelete.Adapt<TPersistenceEntity>();
+        
         if (context.Entry(entityToDelete).State == EntityState.Detached)
         {
-            DbSet.Attach(entityToDelete);
+            DbSet.Attach(mappedEntity);
         }
 
-        DbSet.Remove(entityToDelete);
+        DbSet.Remove(mappedEntity);
     }
 
-    public virtual void Update(TEntity entityToUpdate)
+    public virtual void Update(TDomainEntity entityToUpdate)
     {
-        DbSet.Attach(entityToUpdate);
-        context.Entry(entityToUpdate).State = EntityState.Modified;
+        var mappedEntity = entityToUpdate.Adapt<TPersistenceEntity>();
+        
+        DbSet.Attach(mappedEntity);
+        context.Entry(mappedEntity).State = EntityState.Modified;
     }
 }

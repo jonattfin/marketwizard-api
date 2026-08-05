@@ -1,4 +1,4 @@
-﻿using MarketWizard.Application.Contracts.Persistence;
+﻿using MarketWizard.Contracts.Persistence;
 using MassTransit;
 
 namespace MarketWizard.Data.Repositories;

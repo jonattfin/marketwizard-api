@@ -1,4 +1,4 @@
-﻿using MarketWizard.Application.Contracts.Infra;
+﻿using MarketWizard.Contracts.Infra;
 using MarketWizard.User.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

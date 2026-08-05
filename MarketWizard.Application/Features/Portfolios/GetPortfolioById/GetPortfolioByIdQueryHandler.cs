@@ -1,5 +1,5 @@
-﻿using MarketWizard.Application.Contracts.Persistence;
-using MarketWizard.Domain.Entities;
+﻿using MarketWizard.Contracts.Domain;
+using MarketWizard.Contracts.Persistence;
 using MediatR;
 
 namespace MarketWizard.Application.Features.Portfolios.GetPortfolioById;

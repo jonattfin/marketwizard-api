@@ -1,6 +1,6 @@
 ﻿using System.Text.Json;
-using MarketWizard.Application.Contracts.Infra;
 using MarketWizard.Application.Features.Watchlist.GetWatchlist;
+using MarketWizard.Contracts.Infra;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 

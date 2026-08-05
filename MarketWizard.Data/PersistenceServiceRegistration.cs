@@ -1,4 +1,4 @@
-﻿using MarketWizard.Application.Contracts.Persistence;
+﻿using MarketWizard.Contracts.Persistence;
 using MarketWizard.Data.Repositories;
 using MassTransit;
 using Microsoft.EntityFrameworkCore;

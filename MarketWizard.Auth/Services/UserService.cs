@@ -1,5 +1,4 @@
-﻿using MarketWizard.Application.Contracts.Infra;
-
+﻿using MarketWizard.Contracts.Infra;
 
 namespace MarketWizard.User.Services;
 

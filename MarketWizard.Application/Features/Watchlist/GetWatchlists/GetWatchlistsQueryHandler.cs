@@ -1,5 +1,5 @@
-﻿using MarketWizard.Application.Contracts.Infra;
-using MarketWizard.Application.Contracts.Persistence;
+﻿using MarketWizard.Contracts.Infra;
+using MarketWizard.Contracts.Persistence;
 using MediatR;
 
 namespace MarketWizard.Application.Features.Watchlist.GetWatchlists;
