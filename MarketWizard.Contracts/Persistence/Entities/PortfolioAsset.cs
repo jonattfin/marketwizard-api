@@ -11,7 +11,7 @@ public enum PortfolioOperationType
 
 public class PortfolioAsset : BaseEntity
 {
-    public Contracts.Domain.Asset Asset { get; set; }
+    public Asset Asset { get; set; }
     
     public Guid AssetId { get; set; }
     

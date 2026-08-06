@@ -4,7 +4,7 @@ namespace MarketWizard.Contracts.Persistence.Entities;
 
 public class AssetPriceHistory : BaseEntity
 {
-    public Contracts.Domain.Asset Asset { get; set; }
+    public Asset Asset { get; set; }
     
     public Guid AssetId { get; set; }
     

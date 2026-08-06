@@ -30,7 +30,7 @@ public static class RestEndpoints
       async (IMediator mediator, CancellationToken cancellationToken) =>
       {
         var assets = await mediator.Send(new GetWatchlistQuery(), cancellationToken);
-        Results.Ok(assets);
+        TypedResults.Ok(assets);
       });
   }
 
@@ -41,21 +41,22 @@ public static class RestEndpoints
       {
         var portfolio = await mediator.Send(new GetPortfolioByIdQuery() { PortfolioId = portfolioId },
           cancellationToken);
-        return portfolio != null ? Results.Ok(portfolio) : Results.NotFound();
+
+        return portfolio is not null ? Results.Ok(portfolio) : Results.NotFound();
       });
 
     app.MapGet("/api/portfolios",
       async (IMediator mediator, CancellationToken cancellationToken) =>
       {
         var portolios = await mediator.Send(new GetPortfoliosQuery(), cancellationToken);
-        return Results.Ok(portolios);
+        return TypedResults.Ok(portolios);
       });
 
     app.MapPut("/api/portfolios/{portfolioId:guid}", async (UpdatePortfolioInputDto portfolioInput,
       IMediator mediator, CancellationToken cancellationToken) =>
     {
       await mediator.Send(new UpdatePortfolioCommand(portfolioInput), cancellationToken);
-      return Results.NoContent();
+      return TypedResults.NoContent();
     });
 
     app.MapPost("/api/portfolios", async (AddPortfolioInputDto portfolioInput,
@@ -63,14 +64,14 @@ public static class RestEndpoints
     {
       var portfolio = await mediator.Send(new AddPortfolioCommand(portfolioInput), cancellationToken);
 
-      return Results.Created($"/api/portfolios/{portfolio.Id}", portfolio);
+      return TypedResults.Created($"/api/portfolios/{portfolio.Id}", portfolio);
     });
 
     app.MapDelete("/api/portfolios/{portfolioId:guid}",
       async (Guid portfolioId, IMediator mediator, CancellationToken cancellationToken) =>
       {
         await mediator.Send(new DeletePortfolioCommand(portfolioId), cancellationToken);
-        return Results.NoContent();
+        return TypedResults.NoContent();
       });
   }
   
@@ -80,7 +81,8 @@ public static class RestEndpoints
       async (string stockSymbol, IMediator mediator, CancellationToken cancellationToken) =>
       {
         var stock = await mediator.Send(new GetStockBySymbolQuery() {Symbol = stockSymbol}, cancellationToken);
-        return stock != null ? Results.Ok(stock) : Results.NotFound();
+
+        return stock is not null ? Results.Ok(stock) : Results.NotFound();
       });
   }
 }

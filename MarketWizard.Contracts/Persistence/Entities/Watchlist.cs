@@ -1,5 +1,6 @@
 ﻿using MarketWizard.Contracts.Persistence.Entities.Common;
 
+
 namespace MarketWizard.Contracts.Persistence.Entities;
 
 public class Watchlist : BaseEntity, IUserScopedEntity
@@ -12,5 +13,5 @@ public class Watchlist : BaseEntity, IUserScopedEntity
 
     public string Name { get; set; } = string.Empty;
     
-    public ICollection<Contracts.Domain.Asset> Assets { get; set; } = new List<Contracts.Domain.Asset>();
+    public ICollection<Asset> Assets { get; set; } = new List<Asset>();
 }
